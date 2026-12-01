@@ -75,10 +75,12 @@ function person(site) {
   const a = site.author;
   return {
     '@type': 'Person',
+    '@id': a.id,
     name: a.name,
-    jobTitle: a.title,
-    url: `${site.url}/about/`,
-    image: abs(site, a.avatar),
+    // job_title/image match the personal site's Person; the visible author card keeps title/avatar
+    jobTitle: a.job_title || a.title,
+    url: a.url,
+    image: abs(site, a.image || a.avatar),
     sameAs: a.links.map((l) => l.url),
   };
 }
@@ -107,7 +109,7 @@ function jsonLd(site, page, { url, description, image, lang }) {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: site.title,
-      description: site.description,
+      description,
       url: `${site.url}/`,
       inLanguage: lang,
       author: person(site),
