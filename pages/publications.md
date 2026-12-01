@@ -5,6 +5,24 @@ excerpt: "Book by Joel Bastos: Prometheus, PromQL, Alertmanager, Grafana, Kubern
 permalink: /publications/
 header:
   image: /images/publications.jpg
+# Same Book (@id) and author (@id) as on www.kintoandar.com
+schema:
+  "@type": Book
+  "@id": https://www.prombook.info/#book
+  name: Hands-On Infrastructure Monitoring with Prometheus
+  url: https://www.prombook.info/
+  image: https://blog.kintoandar.com/images/prombook_front.png
+  isbn: "9781789612349"
+  datePublished: "2019"
+  publisher:
+    "@type": Organization
+    name: Packt
+  author:
+    - "@id": https://www.kintoandar.com/#joel
+    - "@type": Person
+      name: Pedro Araújo
+  sameAs:
+    - https://www.oreilly.com/library/view/hands-on-infrastructure-monitoring/9781789612349/
 ---
 
 <article class="pub" id="hands-on-infrastructure-monitoring-with-prometheus">

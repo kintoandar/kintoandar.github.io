@@ -116,6 +116,9 @@ function jsonLd(site, page, { url, description, image, lang }) {
     };
   } else if (page.url === '/about/') {
     data = { '@context': 'https://schema.org', '@type': 'ProfilePage', url, mainEntity: person(site) };
+  } else if (page.schema) {
+    // Any page can carry its own schema.org object in front matter (`schema:`), e.g. the Book on /publications/
+    data = { '@context': 'https://schema.org', ...page.schema };
   }
   // "<" escaped so content can never close the script tag
   return data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : '';
@@ -187,7 +190,8 @@ function authorCard(site) {
     .map((l) => `<li><a href="${esc(l.url)}" rel="me">${icon(l.icon)}<span>${esc(l.label)}</span></a></li>`)
     .join('');
   const email = emailLink(site);
-  return `<aside class="author" itemscope itemtype="https://schema.org/Person">
+  // itemid ties this card to the same Person as the JSON-LD and www.kintoandar.com
+  return `<aside class="author" itemscope itemtype="https://schema.org/Person"${a.id ? ` itemid="${esc(a.id)}"` : ''}>
   <img class="author__avatar" src="${a.avatar}" alt="${esc(a.name)}" itemprop="image" width="110" height="110" loading="eager">
   <div class="author__body">
     <h2 class="author__name" itemprop="name">${esc(a.name)}</h2>

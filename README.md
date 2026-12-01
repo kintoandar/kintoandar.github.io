@@ -94,3 +94,7 @@ Heads up, this is a note.
 Classes can be attached with `{.class}` ([markdown-it-attrs](https://github.com/arve0/markdown-it-attrs)).
 Useful ones: `align-center`, `align-left`, `align-right`, `btn`, `btn--info`, `notice--info`, `notice--danger`.
 For an image gallery use `<figure class="gallery gallery--2">` with `<img>`s inside (`gallery--3` for three columns).
+
+A page can add its own [schema.org](https://schema.org) structured data with a `schema:` object in front matter
+(see `pages/publications.md`, which declares the book).
+
