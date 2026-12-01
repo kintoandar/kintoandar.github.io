@@ -6,6 +6,7 @@ header:
   og_image: /images/linux_mce.jpg
 tags:
   - linux
+noindex: true
 ---
 
 This video shows the various aspects of the media center edition (MCE) software from [micro$oft](http://www.microsoft.com/windowsxp/mediacenter/default.mspx) and [Linux](http://linuxmce.com/). I'm a little bias to provide an opinion, so, watch and make your own conclusions ;)

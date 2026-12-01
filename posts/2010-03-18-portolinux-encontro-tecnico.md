@@ -5,6 +5,7 @@ excerpt: "Get to know the infrastructure I’ve built at home in the next PortoL
 header:
   teaser: /images/portolinux.png
   og_image: /images/portolinux.png
+noindex: true
 ---
 
 ![PortoLinux](/images/portolinux.png){.align-center}

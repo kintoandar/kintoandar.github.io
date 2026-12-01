@@ -44,11 +44,16 @@ nav:
 # Hero images for the generated pages
 home:
   hero: /images/home.jpg
+  # <title> and meta description of the home page (the h1 stays "Recent posts")
+  seo_title: Joel Bastos · Platform engineering, reliability and leadership
+  description: Posts on automation, containers, monitoring and leading engineering teams, by the author of Hands-On Infrastructure Monitoring with Prometheus.
 posts_page:
   title: Time Machine
-  excerpt: All available posts
+  seo_title: All posts since 2008
+  excerpt: "Every post by year: Linux, security, automation, containers, monitoring and leadership."
   hero: /images/home.jpg
 tags_page:
   title: Tags
-  excerpt: Posts by tag
+  seo_title: Posts by topic
+  excerpt: "Posts grouped by topic: monitoring, containers, automation, security, leadership and more."
   hero: /images/home.jpg

@@ -5,6 +5,7 @@ excerpt: "PortoLinux is a small community of everything Linux related enthusiast
 header:
   teaser: /images/portolinux.png
   og_image: /images/portolinux.png
+noindex: true
 ---
 
 ![PortoLinux](/images/portolinux.png){.align-center}

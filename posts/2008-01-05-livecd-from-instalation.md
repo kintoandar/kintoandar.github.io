@@ -4,6 +4,7 @@ excerpt: "Tutorial on how to create your own custom Ubuntu LiveCD with Remasters
 header:
   teaser: /images/ubntu.png
   og_image: /images/ubntu.png
+noindex: true
 ---
 
 ![Ubuntu](/images/ubntu.png){.align-center}

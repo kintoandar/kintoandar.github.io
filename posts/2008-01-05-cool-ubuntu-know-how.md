@@ -7,6 +7,7 @@ header:
 tags:
   - linux
   - howto
+noindex: true
 ---
 
 ![Ubuntu](/images/ubntu.png){.align-center}

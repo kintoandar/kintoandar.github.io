@@ -8,6 +8,7 @@ tags:
   - howto
   - linux
   - security
+noindex: true
 ---
 
 If you use [Firestarter](http://www.fs-security.com/) you know the huge bummer that is restarting your settings upon a change of the working interface.

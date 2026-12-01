@@ -69,28 +69,93 @@ const copyScript = `<script>
 // ---------------------------------------------------------------------------
 // Shared chrome
 
+const LOCALES = { en: 'en_US', pt: 'pt_PT' };
+
+function person(site) {
+  const a = site.author;
+  return {
+    '@type': 'Person',
+    name: a.name,
+    jobTitle: a.title,
+    url: `${site.url}/about/`,
+    image: abs(site, a.avatar),
+    sameAs: a.links.map((l) => l.url),
+  };
+}
+
+// schema.org data: BlogPosting for posts, WebSite + Person on the home page, ProfilePage on /about/
+function jsonLd(site, page, { url, description, image, lang }) {
+  let data;
+  if (page.date) {
+    data = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      headline: page.title,
+      description,
+      image,
+      url,
+      mainEntityOfPage: url,
+      datePublished: page.date.toISOString(),
+      dateModified: (page.updated || page.date).toISOString(),
+      inLanguage: lang,
+      keywords: page.tags?.length ? page.tags.join(', ') : undefined,
+      author: person(site),
+      publisher: person(site),
+    };
+  } else if (page.url === '/') {
+    data = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: site.title,
+      description: site.description,
+      url: `${site.url}/`,
+      inLanguage: lang,
+      author: person(site),
+    };
+  } else if (page.url === '/about/') {
+    data = { '@context': 'https://schema.org', '@type': 'ProfilePage', url, mainEntity: person(site) };
+  }
+  // "<" escaped so content can never close the script tag
+  return data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : '';
+}
+
 function head(site, page) {
-  const title = page.title ? `${page.title} - ${site.title}` : `${site.title} - ${site.description}`;
+  // seo_title overrides what search results show without changing the on-page h1;
+  // full_title is used as-is (home page), without the " - kintoandar" suffix
+  const name = page.seo_title || page.title;
+  const title = page.full_title || (name ? `${name} - ${site.title}` : `${site.title} - ${site.description}`);
   const description = page.excerpt || site.description;
   const image = abs(site, page.image || site.og_image);
   const url = abs(site, page.url || '/');
+  const lang = page.lang || site.lang;
+  const isPost = Boolean(page.date);
   return `<!doctype html>
-<html lang="${site.lang}">
+<html lang="${esc(lang)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${esc(site.author.name)}">
+${page.noindex ? '<meta name="robots" content="noindex, follow">' : ''}
 <link rel="canonical" href="${esc(url)}">
-<meta property="og:type" content="${page.date ? 'article' : 'website'}">
+<meta property="og:type" content="${isPost ? 'article' : 'website'}">
 <meta property="og:site_name" content="${esc(site.title)}">
-<meta property="og:title" content="${esc(page.title || site.title)}">
+${LOCALES[lang] ? `<meta property="og:locale" content="${LOCALES[lang]}">` : ''}
+<meta property="og:title" content="${esc(page.full_title || name || site.title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
 <meta property="og:image" content="${esc(image)}">
-${page.date ? `<meta property="article:published_time" content="${page.date.toISOString()}">` : ''}
+${isPost ? `<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">` : ''}
+<meta property="og:image:alt" content="${esc(page.title || site.title)}">
+${isPost ? `<meta property="article:published_time" content="${page.date.toISOString()}">
+<meta property="article:modified_time" content="${(page.updated || page.date).toISOString()}">
+<meta property="article:author" content="${site.url}/about/">
+${(page.tags || []).map((t) => `<meta property="article:tag" content="${esc(t)}">`).join('\n')}` : ''}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="${esc(page.title || site.title)}">
+${jsonLd(site, page, { url, description, image, lang })}
 <link rel="alternate" type="application/atom+xml" title="${esc(site.title)}" href="/feed.xml">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="stylesheet" href="/style.css">
@@ -175,7 +240,7 @@ function postMeta(post, { date = true } = {}) {
 
 function tagList(tags) {
   if (!tags.length) return '';
-  const items = tags.map((t) => `<a class="tag" href="/tags/#${slugify(t)}">${esc(t)}</a>`).join('');
+  const items = tags.map((t) => `<a class="tag" href="/tags/${slugify(t)}/" rel="tag">${esc(t)}</a>`).join('');
   return `<p class="tags">${icon('tag')}${items}</p>`;
 }
 
@@ -238,7 +303,7 @@ export function post(site, p) {
   </header>
   ${hasToc ? toc(p.headings) : ''}
   ${ageNotice(site, p)}
-  <div class="prose"${p.lang ? ` lang="${esc(p.lang)}"` : ''}>
+  <div class="prose">
 ${p.content}
   </div>
   <footer class="post__footer">
@@ -270,7 +335,9 @@ export function home(site, posts, pager) {
 
   const meta = {
     url: pager.url(pager.current),
-    title: pager.current > 1 ? `Page ${pager.current}` : null,
+    title: pager.current > 1 ? `Recent posts, page ${pager.current} of ${pager.total}` : null,
+    full_title: pager.current > 1 ? null : site.home.seo_title,
+    excerpt: site.home.description,
     hero: site.home.hero,
   };
   return layout(site, meta, `<h1 class="section-title">${pager.current > 1 ? `Recent posts &middot; page ${pager.current}` : 'Recent posts'}</h1>
@@ -292,7 +359,7 @@ export function archive(site, posts) {
 </section>`).join('\n');
   const jump = [...years.keys()].map((y) => `<a href="#${y}">${y}</a>`).join('');
 
-  return layout(site, { url: '/posts/', title: cfg.title, excerpt: cfg.excerpt, hero: cfg.hero }, `<h1 class="section-title">${esc(cfg.title)}</h1>
+  return layout(site, { url: '/posts/', title: cfg.title, seo_title: cfg.seo_title, excerpt: cfg.excerpt, hero: cfg.hero }, `<h1 class="section-title">${esc(cfg.title)}</h1>
 <nav class="chips">${jump}</nav>
 ${sections}`, { current: '/posts/' });
 }
@@ -300,29 +367,47 @@ ${sections}`, { current: '/posts/' });
 export function tags(site, tagGroups) {
   const cfg = site.tags_page;
   const cloud = tagGroups
-    .map((t) => `<a href="#${t.slug}">${esc(t.name)} <span>${t.posts.length}</span></a>`)
+    .map((t) => `<a href="/tags/${t.slug}/">${esc(t.name)} <span>${t.posts.length}</span></a>`)
     .join('');
+  // Sections keep their #slug ids so old /tags/#slug links still land somewhere useful
   const sections = tagGroups.map((t) => `<section class="tag-group" id="${t.slug}">
-  <h2>${esc(t.name)}</h2>
+  <h2><a href="/tags/${t.slug}/">${esc(t.name)}</a></h2>
   <ul class="post-list">${t.posts.map((p) => `<li><a href="${p.url}">${esc(p.title)}</a><time datetime="${isoDate(p.date)}">${isoDate(p.date)}</time></li>`).join('')}</ul>
 </section>`).join('\n');
 
-  return layout(site, { url: '/tags/', title: cfg.title, excerpt: cfg.excerpt, hero: cfg.hero }, `<h1 class="section-title">${esc(cfg.title)}</h1>
+  return layout(site, { url: '/tags/', title: cfg.title, seo_title: cfg.seo_title, excerpt: cfg.excerpt, hero: cfg.hero }, `<h1 class="section-title">${esc(cfg.title)}</h1>
 <nav class="chips">${cloud}</nav>
 ${sections}`, { current: '/tags/' });
+}
+
+// One page per tag (/tags/<slug>/), so each topic can rank on its own
+export function tagPage(site, t, { noindex = false } = {}) {
+  const cfg = site.tags_page;
+  const count = `${t.posts.length} post${t.posts.length === 1 ? '' : 's'}`;
+  const meta = {
+    url: `/tags/${t.slug}/`,
+    title: `Posts about ${t.name}`,
+    excerpt: `${count} about ${t.name} by ${site.author.name}: ${t.posts.slice(0, 3).map((p) => p.title).join(', ')}${t.posts.length > 3 ? ' and more' : ''}.`,
+    hero: cfg.hero,
+    noindex,
+  };
+  return layout(site, meta, `<h1 class="section-title">Posts about ${esc(t.name)}</h1>
+<p class="meta"><span>${icon('tag')}${count}</span> <a href="/tags/">All tags</a></p>
+<div class="cards">${t.posts.map(postCard).join('')}</div>`, { current: '/tags/' });
 }
 
 // ---------------------------------------------------------------------------
 // Feeds
 
 export function feed(site, posts) {
-  const updated = posts[0]?.date.toISOString() ?? new Date().toISOString();
+  const latest = posts.reduce((max, p) => (p.updated > max ? p.updated : max), posts[0]?.updated);
+  const updated = latest?.toISOString() ?? new Date().toISOString();
   const entries = posts.map((p) => `<entry>
   <title>${esc(p.title)}</title>
   <link href="${abs(site, p.url)}" rel="alternate" type="text/html"/>
   <id>${abs(site, p.url.replace(/\.html$/, ''))}</id>
   <published>${p.date.toISOString()}</published>
-  <updated>${p.date.toISOString()}</updated>
+  <updated>${p.updated.toISOString()}</updated>
   <author><name>${esc(site.author.name)}</name></author>
   ${p.tags.map((t) => `<category term="${esc(t)}"/>`).join('')}
   <summary>${esc(p.excerpt || '')}</summary>

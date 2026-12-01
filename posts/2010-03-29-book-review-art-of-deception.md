@@ -7,6 +7,7 @@ header:
 tags:
   - community
   - security
+noindex: true
 ---
 
 ![art_of_deception](/images/ArtofDeception.jpeg){.align-center}
