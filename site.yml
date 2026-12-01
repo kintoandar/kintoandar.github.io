@@ -18,6 +18,11 @@ author:
   name: Joel Bastos
   title: VP of Engineering & Author
   avatar: /images/bio-photo.jpg
+  # Structured data: the same Person as on www.kintoandar.com (the @id must match there)
+  url: https://www.kintoandar.com/
+  id: https://www.kintoandar.com/#joel
+  image: https://www.kintoandar.com/joel.jpg   # same photo as the personal site's Person
+  job_title: VP of Engineering                 # same jobTitle as the personal site
   bio: I help companies scale through hypergrowth with automation, reliability and security. Geek by definition, curious by nature.
   email: hey@kintoandar.com # never written to the HTML as-is, assembled by JavaScript
   links:
