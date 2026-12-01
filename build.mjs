@@ -104,6 +104,8 @@ function loadPosts(site) {
         file,
         slug,
         date,
+        // `updated:` front matter feeds dateModified, the sitemap and the feed
+        updated: toDate(data.updated, date),
         id: `${dir}/${slug}`,
         url: `${dir}/${slug}.html`,
         tags: data.tags || [],
@@ -219,12 +221,19 @@ async function build() {
 
   write('/posts/', theme.archive(site, posts));
   write('/tags/', theme.tags(site, tags));
+  // A tag page with fewer than two indexable posts is too thin to be worth indexing
+  for (const t of tags) {
+    t.noindex = t.posts.filter((p) => !p.noindex).length < 2;
+    write(`/tags/${t.slug}/`, theme.tagPage(site, t, { noindex: t.noindex }));
+  }
   writeFile('/feed.xml', theme.feed(site, posts.slice(0, 10)));
 
+  // `noindex: true` keeps a post or page reachable but out of search engines and the sitemap
   const sitemapUrls = [
-    ...posts.map((p) => ({ url: p.url, date: p.date })),
-    ...pages.filter((p) => p.sitemap !== false).map((p) => ({ url: p.url })),
+    ...posts.filter((p) => !p.noindex).map((p) => ({ url: p.url, date: p.updated })),
+    ...pages.filter((p) => p.sitemap !== false && !p.noindex).map((p) => ({ url: p.url })),
     { url: '/' }, { url: '/posts/' }, { url: '/tags/' },
+    ...tags.filter((t) => !t.noindex).map((t) => ({ url: `/tags/${t.slug}/` })),
   ];
   writeFile('/sitemap.xml', theme.sitemap(site, sitemapUrls));
 

@@ -5,6 +5,7 @@ excerpt: "I was invited by my alma mater to speak about my professional career a
 header:
   teaser: /images/estgf_ipp.png
   og_image: /images/estgf_ipp.png
+noindex: true
 ---
 
 ![estgf_ipp](/images/estgf_ipp.png){.align-center}

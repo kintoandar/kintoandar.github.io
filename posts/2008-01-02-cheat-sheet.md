@@ -4,6 +4,8 @@ excerpt: "Step up your game on Linux, Vim, Google, Firefox and Thunderbird with 
 header:
   teaser: /images/cheating.jpg
   og_image: /images/cheating.jpg
+lang: pt
+noindex: true
 ---
 
 ![Cheating](/images/cheating.jpg){.align-center}

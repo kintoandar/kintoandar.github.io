@@ -4,6 +4,7 @@ excerpt: "Open Source Living is a great reference website of open source softwar
 header:
   teaser: /images/osliving.jpg
   og_image: /images/osliving.jpg
+noindex: true
 ---
 
 ![osliving](/images/osliving.jpg){.align-left}

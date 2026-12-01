@@ -6,6 +6,7 @@ header:
   og_image: /images/devotion_to_duty.png
 tags:
   - linux
+noindex: true
 ---
 
 ## Devotion to duty

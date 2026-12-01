@@ -1,6 +1,8 @@
 ---
 permalink: /about/
 title: About
+seo_title: About Joel Bastos
+excerpt: VP of Engineering building talent-dense, high-performance teams. Twenty years in infrastructure, reliability and security, from PKI to observability.
 header:
   image: /images/about.jpg
 ---

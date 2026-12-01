@@ -74,6 +74,9 @@ header:
   og_image: /images/my-post.png # social preview (falls back to teaser)
 toc: true                       # optional table of contents
 lang: pt                        # optional, for posts not written in English
+updated: 2026-12-01             # optional, last real edit (dateModified, sitemap, feed)
+noindex: true                   # optional, keep out of search engines and the sitemap
+seo_title: "Longer title"       # optional, <title> for search results (the h1 stays `title`)
 tags:
   - linux
 ---

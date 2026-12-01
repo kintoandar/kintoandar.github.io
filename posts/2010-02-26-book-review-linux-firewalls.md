@@ -8,6 +8,7 @@ tags:
   - security
   - community
   - linux
+noindex: true
 ---
 
 ![linux_firewalls](/images/linux_firewalls.jpg){.align-center}

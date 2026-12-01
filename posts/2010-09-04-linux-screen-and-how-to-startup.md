@@ -10,6 +10,7 @@ tags:
   - automation
   - linux
   - howto
+noindex: true
 ---
 
 [Screen](http://www.gnu.org/software/screen/) is one of the most helpful applications you'll ever use.

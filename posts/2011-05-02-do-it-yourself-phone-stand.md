@@ -6,9 +6,10 @@ header:
   og_image: /images/tapes_ace.jpg
 tags:
   - howto
+noindex: true
 ---
 
-![tape](/images/tapes_ace.jpg/images/tapes_ace.jpg){.align-center}
+![tape](/images/tapes_ace.jpg){.align-center}
 
 For anyone who knows what a [Cassette](http://en.wikipedia.org/wiki/Compact_Cassette) is, here's a cool and cheep phone stand.
 

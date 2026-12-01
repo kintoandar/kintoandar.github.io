@@ -7,6 +7,7 @@ tags:
 header:
   teaser: /images/redhat_commercial.jpg
   og_image: /images/redhat_commercial.jpg
+noindex: true
 ---
 
 Think about it!

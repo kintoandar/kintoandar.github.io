@@ -7,6 +7,7 @@ header:
 tags:
   - linux
   - development
+noindex: true
 ---
 
 ```bash

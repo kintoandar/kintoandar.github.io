@@ -1,6 +1,6 @@
 ---
 title: "Veewee, Packer and Kickstarting VMs Into Gear"
-excerpt: "In a world where the Operating System installation is almost a thing of the past, with all the hosting providers giving you base boxes to use, some of us still have the privilege to tackle this task."
+excerpt: "Automating VM installs with Veewee, Packer and Kickstart, for when you still have to build your own base boxes."
 header:
   teaser: /images/automation_cloud.jpg
   og_image: /images/automation_cloud.jpg
