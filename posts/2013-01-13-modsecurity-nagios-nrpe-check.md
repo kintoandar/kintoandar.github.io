@@ -13,9 +13,9 @@ tags:
 
 ![modesecurity](/images/Mod-Security.png){.align-center}
 
-Even with our best efforts web servers/applications security are always vulnerable to 0 day exploits, poorly written code or even a bad configuration. Introducing [ModSecurity](http://www.modsecurity.org/projects/modsecurity/), a web application firewall or layer 7 firewall (but I truly despise this denomination), it works inspecting web traffic looking for suspicions patterns and, for example, stopping a malicious attempt with a http 403 forbidden.
+Even with our best efforts web servers/applications security are always vulnerable to 0 day exploits, poorly written code or even a bad configuration. Introducing [ModSecurity](https://web.archive.org/web/20130115120806/http://modsecurity.org/projects/modsecurity/), a web application firewall or layer 7 firewall (but I truly despise this denomination), it works inspecting web traffic looking for suspicions patterns and, for example, stopping a malicious attempt with a http 403 forbidden.
 
-But even with a very impressive success rate on preventing exploits, there's still the need to audit its logs and get notifications of the evil attempts. [AuditConsole](http://www.jwall.org/web/audit/console/index.jsp) has the best auditing capabilities I've tested so far and for the notification component there's nothing like cooking a quick and dirty NRPE script:
+But even with a very impressive success rate on preventing exploits, there's still the need to audit its logs and get notifications of the evil attempts. [AuditConsole](https://web.archive.org/web/20130701141242/http://jwall.org/web/audit/console/index.jsp) has the best auditing capabilities I've tested so far and for the notification component there's nothing like cooking a quick and dirty NRPE script:
 
 ```bash
  #!/bin/bash

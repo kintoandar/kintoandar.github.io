@@ -65,7 +65,7 @@ For comparison purposes, these were my software versions when I wrote this post:
 ## Lets get down to business
 Download and install the following packages:
 
-* [Homebrew](http://brew.sh/)
+* [Homebrew](https://brew.sh/)
 * [Virtualbox](https://www.virtualbox.org/wiki/Downloads)
 * [Vagrant](https://www.vagrantup.com/downloads.html)
 * [Chef Development Kit (chefdk)](https://downloads.getchef.com/chef-dk/)

@@ -11,4 +11,4 @@ noindex: true
 
 ## Devotion to duty
 
-[![devotion_to_duty](/images/devotion_to_duty.png)](http://xkcd.com/){.align-center}
+[![devotion_to_duty](/images/devotion_to_duty.png)](https://xkcd.com/){.align-center}

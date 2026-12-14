@@ -1,6 +1,6 @@
 ---
 title: "Vault: PKI Made Easy"
-excerpt: "A test drive of Hashicorp Vault PKI backend"
+excerpt: "A test drive of the HashiCorp Vault PKI backend: run Vault in a container, set up a CA and issue certificates on demand."
 header:
   teaser: /images/vault.png
   og_image: /images/vault.png
@@ -111,7 +111,7 @@ cat credentials.txt
 ## Unseal Vault
 Vault is protected by M-of-N so you'll need to run the unseal command 3 times using a different key each time to open it.
 
-> The M of N feature provides a means by which organizations employing cryptographic modules for sensitive operations can enforce multi-person control over access to the cryptographic module. [(source)](http://cloudhsm-safenet-docs.s3.amazonaws.com/007-011136-002_lunasa_5-1_webhelp_rev-a/Content/concepts/mofn_about.htm)
+> The M of N feature provides a means by which organizations employing cryptographic modules for sensitive operations can enforce multi-person control over access to the cryptographic module. [(source)](https://cloudhsm-safenet-docs.s3.amazonaws.com/007-011136-002_lunasa_5-1_webhelp_rev-a/Content/concepts/mofn_about.htm)
 ```bash
 vault unseal
 ```

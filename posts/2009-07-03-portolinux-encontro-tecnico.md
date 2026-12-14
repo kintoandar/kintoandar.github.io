@@ -31,8 +31,8 @@ Tal como em todos os outros, este encontro é completamente gratuito, aberto ao 
 
 | Título | Apresentador |
 |:-------|:------------:|
-| Uma Pequena Introdução ao LaTeX | [José Neta](http://twitter.com/jose_neta) |
-| LaTeX para Humanos | [Tiago Sousa](http://tiagoboldt.net/blog/about-me/) |
+| Uma Pequena Introdução ao LaTeX | [José Neta](https://twitter.com/jose_neta) |
+| LaTeX para Humanos | [Tiago Sousa](https://tiagoboldt.net/blog/about-me/) |
 | Design para programadores open-source | José Mota |
-| Firewalls para os comuns mortais com [IPCOP](http://www.ipcop.org/) | [Marco Pinheiro](http://twitter.com/marcopinheiro) |
-| [iTalc](http://italc.sourceforge.net/) - gestão e controlo da sala de aula | [Hélder Santos](http://twitter.com/heldertsantos) |
+| Firewalls para os comuns mortais com [IPCOP](https://www.ipcop.org/) | [Marco Pinheiro](https://twitter.com/marcopinheiro) |
+| [iTalc](https://italc.sourceforge.net/) - gestão e controlo da sala de aula | [Hélder Santos](https://twitter.com/heldertsantos) |

@@ -25,7 +25,7 @@ This post is all about the installation and configuration of the OS and all the 
 lspci |grep Network
 02:00.0 Network controller: Atheros Communications Inc. Device 002c (rev 01)
 
-wget http://linuxwireless.org/download/compat-wireless-2.6/compat-wireless-2.6.tar.bz2
+wget https://web.archive.org/web/20120514154529id_/http://linuxwireless.org/download/compat-wireless-2.6/compat-wireless-2.6.tar.bz2
 tar xvfj compat-wireless-2.6.tar.bz2
 cd compat-wireless-*
 ./scripts/driver-select ath9k

@@ -21,8 +21,8 @@ The following how-to is designed to prevent breaking an previous installation of
 
 Please look at the following links to gather more information:
 
-[VDPAU Info](http://http.download.nvidia.com/XFree86/vdpau/doxygen/html/index.html){.btn .btn--info}
-[Capable Cards](http://en.wikipedia.org/wiki/VDPAU){.btn .btn--info}
+[VDPAU Info](https://http.download.nvidia.com/XFree86/vdpau/doxygen/html/index.html){.btn .btn--info}
+[Capable Cards](https://en.wikipedia.org/wiki/VDPAU){.btn .btn--info}
 
 ## My Software/Hardware Specs
 
@@ -42,7 +42,7 @@ sudo su -
 apt-get install subversion make g++ gcc gawk pmount libtool nasm automake cmake gperf unzip bison libsdl-dev libsdl-image1.2-dev libsdl-gfx1.2-dev libsdl-mixer1.2-dev libsdl-sound1.2-dev libfribidi-dev liblzo2-dev libfreetype6-dev libsqlite3-dev libogg-dev libasound-dev python-sqlite libglew-dev libcurl4-gnutls-dev x11proto-xinerama-dev libxinerama-dev libxrandr-dev libxrender-dev libmad0-dev libogg-dev libvorbis-dev libsmbclient-dev libmysqlclient15-dev libpcre3-dev libdbus-1-dev libhal-dev libhal-storage-dev libjasper-dev libfontconfig-dev libbz2-dev libboost-dev libfaac-dev libenca-dev libxt-dev libxtst-dev libxmu-dev libpng12-dev libjpeg-dev libpulse-dev mesa-utils libcdio-dev libsamplerate-dev libmms-dev
 
 cd /root
-wget ["http://launchpad.net/libmms/trunk/0.4/+download/libmms-0.4.tar.gz"](http://launchpad.net/libmms/trunk/0.4/+download/libmms-0.4.tar.gz)
+wget ["https://launchpad.net/libmms/trunk/0.4/+download/libmms-0.4.tar.gz"](https://launchpad.net/libmms/trunk/0.4/+download/libmms-0.4.tar.gz)
 tar -zxvf libmms-0.4.tar.gz
 cd libmms-0.4
 ./configure --prefix=/usr

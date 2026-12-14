@@ -1,6 +1,6 @@
 ---
 title: "Certificates Mumbo Jumbo"
-excerpt: "Everybody hates Public Key Infrastructure (PKI)"
+excerpt: "Everybody hates Public Key Infrastructure (PKI). How certificate chains and trust work, plus an OpenSSL command line primer."
 date: 2014-11-10
 header:
   teaser: /images/no_idea.jpg

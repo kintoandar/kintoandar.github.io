@@ -80,7 +80,6 @@ como lhe disse o portatil se for submetido á garantia sem o sistema operativo o
 
 **Pergunta:**
 
-Continuação do caso em [http://kintoandar.paginas.sapo.pt/](http://kintoandar.paginas.sapo.pt/)
 Boa tarde,
 Em resposta ao último e-mail que recebi que mais uma vez não respondeu ao que era pedido e que em nada ajudou, tenho a dizer o seguinte:
   1 Adoraria discutir mecânica convosco mas a minha área de conhecimento é Engenharia Informática.

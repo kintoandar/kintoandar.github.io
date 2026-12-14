@@ -13,7 +13,7 @@ tags:
 
 ![PortoLinux](/images/portolinux.png){.align-center}
 
-As previously announced, last Saturday, I attended as a [speaker at PortoLinux technical meeting](http://portolinux.org/doku.php?id=encontrostecnicos:marco10) at [FEUP](http://www.fe.up.pt/). 
+As previously announced, last Saturday, I attended as a [speaker at PortoLinux technical meeting](http://portolinux.org/doku.php?id=encontrostecnicos:marco10) at [FEUP](https://www.fe.up.pt/). 
 My main goal was to give an overview of the main services I've on my personal infrastructure, which explains the chosen title ["There's no place like 127.0.0.1"](/images/there-s_no_place_like_home.pdf).
 
 Among other services, I've managed to talk about:

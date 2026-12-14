@@ -15,7 +15,7 @@ For my first post on Android I'll explain how to mount the SDcard through a ssh 
 
 ![android_tux](/images/android_tux.jpg){.align-center}
 
-The requirements are pretty strait forward, an Android device (no root necessary) with [sshdroid](http://www.appbrain.com/app/sshdroid/berserker.android.apps.sshdroid) installed, a laptop with [sshfs](http://fuse.sourceforge.net/sshfs.html) and both connected using wireless.
+The requirements are pretty strait forward, an Android device (no root necessary) with [sshdroid](https://www.appbrain.com/app/sshdroid/berserker.android.apps.sshdroid) installed, a laptop with [sshfs](https://fuse.sourceforge.net/sshfs.html) and both connected using wireless.
 
 After starting sshdroid it will present you the IP and port of the ssh server:
 

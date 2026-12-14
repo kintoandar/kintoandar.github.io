@@ -9,6 +9,6 @@ tags:
 noindex: true
 ---
 
-This video shows the various aspects of the media center edition (MCE) software from [micro$oft](http://www.microsoft.com/windowsxp/mediacenter/default.mspx) and [Linux](http://linuxmce.com/). I'm a little bias to provide an opinion, so, watch and make your own conclusions ;)
+This video shows the various aspects of the media center edition (MCE) software from [micro$oft](https://www.microsoft.com/windowsxp/mediacenter/default.mspx) and [Linux](http://linuxmce.com/). I'm a little bias to provide an opinion, so, watch and make your own conclusions ;)
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/G7JDX2R_uDc" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>

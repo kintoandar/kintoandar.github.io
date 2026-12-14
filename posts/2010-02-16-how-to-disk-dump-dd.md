@@ -110,7 +110,7 @@ mount -o loop,offset=32901120 -t auto /mnt/storage/disk_image /mnt/image_partiti
 
 ## When the hard disk has errors
 
-Get the [dd_rescue](http://www.garloff.de/kurt/linux/ddrescue/) tool
+Get the [dd_rescue](https://www.garloff.de/kurt/linux/ddrescue/) tool
 
 ```bash
 dd_rescue /dev/sdb /opt/backup_sdb.img

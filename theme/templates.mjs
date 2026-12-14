@@ -162,7 +162,8 @@ ${(page.tags || []).map((t) => `<meta property="article:tag" content="${esc(t)}"
 <meta name="twitter:image:alt" content="${esc(page.title || site.title)}">
 ${jsonLd(site, page, { url, description, image, lang })}
 <link rel="alternate" type="application/atom+xml" title="${esc(site.title)}" href="/feed.xml">
-<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 ${site.cloudflare_analytics_token ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: site.cloudflare_analytics_token })}'></script>` : ''}
 </head>`;
