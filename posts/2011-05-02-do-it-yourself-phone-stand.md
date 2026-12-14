@@ -11,6 +11,6 @@ noindex: true
 
 ![tape](/images/tapes_ace.jpg){.align-center}
 
-For anyone who knows what a [Cassette](http://en.wikipedia.org/wiki/Compact_Cassette) is, here's a cool and cheep phone stand.
+For anyone who knows what a [Cassette](https://en.wikipedia.org/wiki/Compact_Cassette) is, here's a cool and cheep phone stand.
 
 I still have a few cassettes laying around so I've put an old Led Zeppelin cassette case to good use.

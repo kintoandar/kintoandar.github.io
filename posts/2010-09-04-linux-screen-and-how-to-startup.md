@@ -13,7 +13,7 @@ tags:
 noindex: true
 ---
 
-[Screen](http://www.gnu.org/software/screen/) is one of the most helpful applications you'll ever use.
+[Screen](https://www.gnu.org/software/screen/) is one of the most helpful applications you'll ever use.
 
 This post will show the configuration I personally use and how to startup multiple applications on boot.
 

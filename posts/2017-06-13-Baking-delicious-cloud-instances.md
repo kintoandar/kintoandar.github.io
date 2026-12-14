@@ -202,7 +202,7 @@ export AWS_ACCESS_KEY_ID=XXXXXXXXXXXXXXXXXX
 packer build ./packer.json
 ```
 
-Now, to test the new AMI, just launch it with an extra EBS volume and use the provided [cloud-init configuration example](https://raw.githubusercontent.com/kintoandar/bakery/master/cloud-init-example.conf) as the [user-data](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html). After the boot, you can check the cloud-init log in the instance:
+Now, to test the new AMI, just launch it with an extra EBS volume and use the provided [cloud-init configuration example](https://raw.githubusercontent.com/kintoandar/bakery/master/cloud-init-example.conf) as the [user-data](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html). After the boot, you can check the cloud-init log in the instance:
 
 ```bash
 less /var/log/cloud-init-output.log

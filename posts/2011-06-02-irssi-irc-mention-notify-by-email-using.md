@@ -12,7 +12,7 @@ tags:
 
 ![irssi](/images/irssi.png){.align-center}
 
-I've always been a huge fan of [IRSSI](http://www.irssi.org/) client, the provided simplicity and customisation are a major benefit for all IRC users out there.
+I've always been a huge fan of [IRSSI](https://www.irssi.org/) client, the provided simplicity and customisation are a major benefit for all IRC users out there.
 
 As it runs inside screen and is designed for permanent availability without downtimes, it's easy to forget to check it for new messages on the connected channels. After looking for something to keep track of my nickname mentions I've found fnotify to be a good candidate to remember me to check for new messages. But fnotify only logs nick mentions to a text file, so I've "improved" it to send a email so that I could always be warned when someone tries to talk to me.
 
@@ -38,22 +38,22 @@ $VERSION = '0.0.3';
 	contact     => 'fedora@leemhuis.info',
 	name        => 'fnotify',
 	description => 'Write a notification to a file and send it by email showing who is talking to you in which channel.',
-	url         => 'http://www.leemhuis.info/files/fnotify/',
+	url         => 'https://www.leemhuis.info/files/fnotify/',
 	license     => 'GNU General Public License',
 	changed     => '$Date: 2007-01-13 12:00:00 +0100 (Sat, 13 Jan 2007) $'
 );
 
 #--------------------------------------------------------------------
 # In parts based on knotify.pl 0.1.1 by Hugo Haas
-# http://larve.net/people/hugo/2005/01/knotify.pl
+# https://web.archive.org/web/20110711112410/http://larve.net/people/hugo/2005/01/knotify.pl
 # which is based on osd.pl 0.3.3 by Jeroen Coekaerts, Koenraad Heijlen
-# http://www.irssi.org/scripts/scripts/osd.pl
+# https://web.archive.org/web/20081203144346/http://www.irssi.org/scripts/scripts/osd.pl
 #
 # Other parts based on notify.pl from Luke Macken
-# http://fedora.feedjack.org/user/918/
+# https://fedora.feedjack.org/user/918/
 #
 # ssmtp email notification support added by Joel Bastos
-# http://blog.kintoandar.com
+# https://blog.kintoandar.com
 #
 #--------------------------------------------------------------------
 

@@ -12,8 +12,8 @@ noindex: true
 
 Cá ficam os ditos "auxiliares de memória", sim porque o copianço nunca matou ninguém, embora já tenha dado ZERO a muita boa gente :p
 
-* [Linux](http://files.fosswire.com/wpu/2007/08/fwunixref.pdf)
-* [Vim](http://www.viemu.com/vi-vim-cheat-sheet.gif)
+* [Linux](https://files.fosswire.com/wpu/2007/08/fwunixref.pdf)
+* [Vim](https://www.viemu.com/vi-vim-cheat-sheet.gif)
 * [Google](http://www.adelaider.com/google-cheat-sheet/?cheatsheet)
-* [Firefox](http://www.lesliefranke.com/files/reference/firefoxcheatsheet.html)
-* [Thunderbird](http://www.lesliefranke.com/files/reference/thunderbirdcheatsheet.html)
+* [Firefox](https://www.lesliefranke.com/files/reference/firefoxcheatsheet.html)
+* [Thunderbird](https://www.lesliefranke.com/files/reference/thunderbirdcheatsheet.html)

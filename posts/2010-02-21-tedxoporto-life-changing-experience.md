@@ -10,7 +10,7 @@ tags:
 
 ![TEDXOPORTO](/images/tedxoporto-sidebar.jpg){.align-center}
 
-## [What is TEDx?](http://www.ted.com/tedx)
+## [What is TEDx?](https://www.ted.com/tedx)
 
 >In the spirit of ideas worth spreading, TED has created a program calledTEDx.
 >TEDx is a program of local, self-organized events that bring people together to share a TED-like experience. Our event is call TEDx (place), where x=independently organized TED event. At our TEDx (place) event, TEDTalks video and live speakers will combine to spark deep discussion and connection in a small group.

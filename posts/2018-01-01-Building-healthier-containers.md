@@ -40,7 +40,7 @@ I’ll be using docker throughout this post as it’s more widely used, but thes
 
 When virtual machine [Hypervisors](https://en.wikipedia.org/wiki/Hypervisor) started their rise, they provided full or paravirtualization, fancy names for virtualizing everything or using special drivers on the guest to improve the manipulation of the real machine (host). Both guest and host had a full operating system copy, including their own kernel, libraries, tools and so on.<br>
 <br>
-With containers (jails, zones, etc.), the host and the “guest” share the same kernel to achieve process isolation. Eventually, a set of nifty new Linux kernel features called [cgroups(7)](http://man7.org/linux/man-pages/man7/cgroups.7.html) (CPU, memory, disk I/O, network, etc.) and [namespaces(7)](http://man7.org/linux/man-pages/man7/namespaces.7.html) (mnt, pid, net, ipc, uts and user) appeared to better restrict and enforce that isolation.
+With containers (jails, zones, etc.), the host and the “guest” share the same kernel to achieve process isolation. Eventually, a set of nifty new Linux kernel features called [cgroups(7)](https://man7.org/linux/man-pages/man7/cgroups.7.html) (CPU, memory, disk I/O, network, etc.) and [namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html) (mnt, pid, net, ipc, uts and user) appeared to better restrict and enforce that isolation.
 
 <div class="center">
 
@@ -159,7 +159,7 @@ One could argue that a shell is mandatory for debugging. Obviously strace has to
 <br>
 Well, let me put this crystal clear: <b>You don’t!</b><br>
 <br>
-As one of the underlying building blocks of containers are namespaces, you can use [nsenter(1)](http://man7.org/linux/man-pages/man1/nsenter.1.html) to run programs with namespaces of other processes.<br>
+As one of the underlying building blocks of containers are namespaces, you can use [nsenter(1)](https://man7.org/linux/man-pages/man1/nsenter.1.html) to run programs with namespaces of other processes.<br>
 <br>
 If that’s so, why don’t we use the same PID/NET namespace between containers, effectively sharing those resources?<br>
 <br>
@@ -230,7 +230,7 @@ I get it,  it’s hard to manage all the dependencies of a real application and 
 These are some tools to make things less painful:
 
   * [docker multi-stage build](https://docs.docker.com/engine/userguide/eng-image/multistage-build/)
-  * [dnf using installroot](http://dnf.readthedocs.io/en/latest/command_ref.html)
+  * [dnf using installroot](https://dnf.readthedocs.io/en/latest/command_ref.html)
   * [Debootstrap](https://wiki.debian.org/Debootstrap)
 
 If you want to have complete control of what’s inside your container and not depend on prebuilt packages (rpm, deb, etc.), just use [buildroot](https://buildroot.org/).

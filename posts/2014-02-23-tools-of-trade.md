@@ -24,7 +24,7 @@ Vim is my editor of choice and here are the plugins I'm using so far.
 
 ![Vim_logo](/images/Vim_logo.png){.align-center}
 
-[solarized](http://ethanschoonover.com/solarized) - A color scheme for VIM and bash, it looks really sleek and the best way to spare your eyes.
+[solarized](https://ethanschoonover.com/solarized) - A color scheme for VIM and bash, it looks really sleek and the best way to spare your eyes.
 
 [nerdtree](https://github.com/scrooloose/nerdtree) - Ever missed a filesystem navigator inside VIM? There you go... 
 
@@ -51,11 +51,11 @@ Here are couple of must have commands/scripts/apps.
 ![git-prompt](/images/git-prompt.png){.align-center}
 
 
-[cdargs](http://www.skamphausen.de/cgi-bin/ska/CDargs) - Imagine managing paths as bookmarks, this little piece of software will save you a ton of keystrokes!
+[cdargs](https://www.skamphausen.de/cgi-bin/ska/CDargs) - Imagine managing paths as bookmarks, this little piece of software will save you a ton of keystrokes!
 
 [ag](https://github.com/ggreer/the_silver_searcher) - grep is cool, but when you find yourself grepping recursively on a huge code repository it takes way too much time, ag does the same in just a fraction, it's like magic! 
 
-[parcellite](http://parcellite.sourceforge.net/) - A pretty straightforward clipboard manager, keep an easily accessible history of your copied text.
+[parcellite](https://parcellite.sourceforge.net/) - A pretty straightforward clipboard manager, keep an easily accessible history of your copied text.
 
 
 These are the tools that help me every day. Be sure to give them a try, you won't regret it. 

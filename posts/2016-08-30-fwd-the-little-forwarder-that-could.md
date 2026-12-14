@@ -1,6 +1,6 @@
 ---
 title: "fwd - The little forwarder that could"
-excerpt: "Building a network port forwarder in golang"
+excerpt: "Building fwd, a cross-platform network port forwarder in Go, and pairing it with ngrok to reach hosts behind a firewall."
 header:
   teaser: /images/golang.png
   og_image: /images/golang.png
@@ -34,7 +34,7 @@ Thus I have some projects on my github that were conceived purely to get my inte
 <br>
 As `fwd` is currently filling a gap on my _tools-of-the-trade-belt_, I suppose this project might be useful for other users too.<br>
 <br>
-I won't go into the technical implementation details but if you want to dig deeper into TCP/IP and writing network apps I recommend [this post](http://www.cubrid.org/blog/dev-platform/understanding-tcp-ip-network-stack/).
+I won't go into the technical implementation details but if you want to dig deeper into TCP/IP and writing network apps I recommend [this post](https://web.archive.org/web/20160907161731/http://www.cubrid.org/blog/dev-platform/understanding-tcp-ip-network-stack/).
 
 ## Scenarios
 Two scenarios to keep in mind.
@@ -67,7 +67,7 @@ curl +-----------------> | fwd | +-------------------> | web |
                          +-----+                       +-----+
 ```
 
-![demo](https://docs.google.com/uc?id=0B-SEc73VBiUwN0RheHVYQ3RlbW8)
+![fwd forwarding HTTP traffic to a remote web server](/images/fwd_http.gif)
 
 ### fwd ♥️ ngrok
 I must admit `ngrok` was an huge inspiration for `fwd`. If you don't know the tool you should definitely check out [this talk](https://www.youtube.com/watch?v=F_xNOVY96Ng) from [@inconshreveable](https://twitter.com/inconshreveable).<br>

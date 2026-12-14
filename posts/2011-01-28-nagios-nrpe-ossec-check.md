@@ -10,7 +10,7 @@ tags:
   - monitoring
 ---
 
-For some time now I've been testing [OSSEC](http://www.ossec.net/) on my own infrastucture, so far it's one of the best [IDS](http://en.wikipedia.org/wiki/Intrusion_detection_system) software I've implemented. Unfortunately the only method of alerting it has is via mail, being an hardcore [Nagios](http://www.nagios.org/) fanatic I've been searching for a way to integrate OSSEC alerts on it.
+For some time now I've been testing [OSSEC](https://www.ossec.net/) on my own infrastucture, so far it's one of the best [IDS](https://en.wikipedia.org/wiki/Intrusion_detection_system) software I've implemented. Unfortunately the only method of alerting it has is via mail, being an hardcore [Nagios](https://www.nagios.org/) fanatic I've been searching for a way to integrate OSSEC alerts on it.
 None of the solutions I've encountered on the web sufficed, so nothing better than creating my own and sharing it with you.
 Well, with little personal time to spare I decided that It would be something quick and dirty, so nothing like a log parser to get the job done.
 
