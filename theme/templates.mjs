@@ -66,6 +66,30 @@ const copyScript = `<script>
   });
 </script>`;
 
+// Theme: dark unless the visitor chose light with the toggle. Runs in <head> before the page is drawn.
+// The choice is a cookie on kintoandar.com, shared with www.kintoandar.com (same code there).
+// Sets data-theme on <html> and points the browser-bar colour (theme-color) at the same scheme.
+const themeHeadScript = `<script>
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.media = meta.dataset.scheme === theme ? "all" : "not all";
+}
+applyTheme(document.cookie.match(/(?:^|; )theme=(light|dark)/)?.[1] || "dark");
+</script>`;
+
+// Sun/moon button in the masthead; hidden without JavaScript
+const themeToggleScript = `<script>
+  var themeToggle = document.querySelector('.theme-toggle');
+  themeToggle.hidden = false;
+  themeToggle.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    // no domain on local previews, where the browser would reject a kintoandar.com cookie
+    var domain = /(^|\\.)kintoandar\\.com$/.test(location.hostname) ? '; domain=kintoandar.com' : '';
+    document.cookie = 'theme=' + next + '; path=/; max-age=31536000; SameSite=Lax' + domain;
+  });
+</script>`;
+
 // ---------------------------------------------------------------------------
 // Shared chrome
 
@@ -139,6 +163,9 @@ function head(site, page) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2e1230" media="(prefers-color-scheme: light)" data-scheme="light">
+<meta name="theme-color" content="#170819" media="(prefers-color-scheme: dark)" data-scheme="dark">
+${themeHeadScript}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${esc(site.author.name)}">
@@ -164,6 +191,8 @@ ${jsonLd(site, page, { url, description, image, lang })}
 <link rel="alternate" type="application/atom+xml" title="${esc(site.title)}" href="/feed.xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/spectral-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 ${site.cloudflare_analytics_token ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${JSON.stringify({ token: site.cloudflare_analytics_token })}'></script>` : ''}
 </head>`;
@@ -177,6 +206,10 @@ function masthead(site, current) {
   <div class="masthead__inner">
     <a class="site-brand" href="/"><img src="${site.logo}" alt="" width="32" height="32" loading="eager"><span>${esc(site.title)}</span></a>
     <nav class="site-nav" aria-label="Main">${links}</nav>
+    <button class="theme-toggle" type="button" aria-label="Switch colour scheme" hidden>
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    </button>
   </div>
 </header>`;
 }
@@ -230,6 +263,7 @@ ${main}
 ${footer(site)}
 ${emailScript}
 ${copyScript}
+${themeToggleScript}
 </body>
 </html>
 `;
@@ -281,6 +315,26 @@ function toc(headings) {
 </nav>`;
 }
 
+// Marks the table of contents link of the section being read, as the page scrolls
+const tocScript = `<script>
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.toc a'));
+    var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.hash.slice(1))); });
+    var current;
+    function update() {
+      var i = -1;
+      targets.forEach(function (h, n) { if (h.getBoundingClientRect().top < 120) i = n; });
+      var link = links[Math.max(i, 0)];
+      if (link === current) return;
+      if (current) current.removeAttribute('aria-current');
+      link.setAttribute('aria-current', 'true');
+      current = link;
+    }
+    addEventListener('scroll', function () { requestAnimationFrame(update); }, { passive: true });
+    update();
+  })();
+</script>`;
+
 // ---------------------------------------------------------------------------
 // Pages
 
@@ -318,6 +372,7 @@ ${p.content}
     ${pager}
   </footer>
 </article>
+${hasToc ? tocScript : ''}
 ${related}`);
 }
 

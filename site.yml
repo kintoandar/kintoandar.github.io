@@ -4,8 +4,8 @@ title: kintoandar
 description: A place where knowledge is Free and Open Source prevails
 url: https://blog.kintoandar.com
 lang: en
-logo: /images/kintoandar_small.png
-og_image: /images/kintoandar.png
+logo: /images/kintoandar_small_lime.png   # lime bubble for the aubergine masthead (recoloured kintoandar.png)
+og_image: /images/kintoandar_lime.png   # 1200x630 card: lime bubble with "kintoandar" and the address, on aubergine
 words_per_minute: 200
 paginate: 5
 # Cloudflare Web Analytics beacon token (dashboard > Analytics & Logs > Web Analytics).

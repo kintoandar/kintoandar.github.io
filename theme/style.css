@@ -1,37 +1,86 @@
-/* kintoandar blog theme: Minimal Mistakes layout, www.kintoandar.com colours and type.
-   The reading area stays pure white because many post images have white backgrounds. */
+/* kintoandar blog theme: Minimal Mistakes layout, www.kintoandar.com colours and type
+   (wine aubergine band, lime accent, Spectral + IBM Plex Sans).
+   Dark is the default; the theme script in <head> sets data-theme="light" when the visitor picks light.
+   In light mode the reading area stays pure white because many post images have white backgrounds. */
+
+@font-face { font-family: "Spectral"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/spectral-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 100 700; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-wght-italic.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   --bg: #fff;
-  --bg-alt: #f6f3ec;
-  --ink: #141a26;
-  --text: #2a303b;
-  --muted: #5d6370;
-  --border: #e5e3dd;
-  --link: #c94a26;
-  --link-hover: #ff8a65;
-  --accent: #c94a26;
-  --mark: #f6c9b8;
+  --bg-alt: #f4ebf4;
+  --ink: #2c0f2e;
+  --text: #3a2440;
+  --muted: #684e6a;
+  --border: #e9dcea;
+  --link: #157d00;
+  --link-hover: #0d5e00;
+  --accent: #157d00;
+  --rule: #1a9f00;         /* green lines that must stay visible on white (blockquote bar) */
+  --mark: #bfff3d;         /* text selection */
+  --hover: #bfff3d;        /* link hover highlight, same in both modes */
+  --hover-ink: #2c0f2e;
   --code-bg: #f6f8fa;
-  --info-bg: #f6f3ec;
-  --info: #141c2e;
+  --info-bg: #f4ebf4;
+  --info: #2e1230;
   --danger-bg: #fdeeee;
   --danger: #d9534f;
-  --shadow: 0 1px 2px rgb(20 26 38 / 6%), 0 4px 14px rgb(20 26 38 / 8%);
+  --shadow: 0 1px 2px rgb(44 15 46 / 6%), 0 4px 14px rgb(44 15 46 / 8%);
 
-  /* masthead and footer band */
-  --band: #141c2e;
-  --band-ink: #f3efe6;
-  --band-muted: #aab1c2;
-  --band-accent: #ff8a65;
+  /* masthead, footer and code panels */
+  --band: #2e1230;
+  --band-ink: #fbf3fc;
+  --band-muted: #c39fc6;
+  --band-accent: #bfff3d;
+  --band-line: #462348;
+  --code-ink: #f3e6f4;
+  --code-bar: #230c25;
 
-  --serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* theme toggle icon */
+  --sun: none;
+  --moon: block;
+
+  --serif: Spectral, "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
   --radius: 6px;
-  --measure: 46rem;
+  --measure: 54ch;      /* about 70 characters a line in IBM Plex Sans; retune if the text font changes */
 
   color-scheme: light;
+}
+
+/* Dark colours: the default (also without JavaScript). Screen only, so printing always uses the light ones. */
+@media screen {
+  :root:not([data-theme="light"]) {
+    --bg: #2a142c;
+    --bg-alt: #3a2140;
+    --ink: #f5eaf6;
+    --text: #e9dbeb;
+    --muted: #af90b2;
+    --border: #4a2c4d;
+    --link: #bfff3d;
+    --link-hover: #d9ff8f;
+    --accent: #bfff3d;
+    --rule: #bfff3d;
+    --mark: rgba(191, 255, 61, 0.35);
+    --info-bg: #3a2140;
+    --info: #bfff3d;
+    --danger-bg: #3a1420;
+    --danger: #ff9a9a;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 14px rgb(0 0 0 / 35%);
+    --band: #170819;
+    --band-line: #321934;
+    --code-bar: #120713;
+    --sun: block;
+    --moon: none;
+    color-scheme: dark;
+  }
+  /* surfaces step away from the page: code panels below it (border), tweets above it (lighter border) */
+  :root:not([data-theme="light"]) .code { border: 1px solid #3d223f; }
+  :root:not([data-theme="light"]) .prose blockquote.tweet { border-color: #5a3a5e; }
+  /* post images with white or transparent edges sit on a light card in dark mode (class added at build time) */
+  :root:not([data-theme="light"]) .prose .img--backdrop { background: #fff; padding: 0.5rem; border-radius: var(--radius); }
 }
 
 
@@ -52,10 +101,19 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-@media (min-width: 1024px) { body { font-size: 18px; } }
 
 a { color: var(--link); text-underline-offset: 0.15em; }
 a:hover { color: var(--link-hover); }
+/* links in posts: the same lime highlight as www.kintoandar.com, except links around images and buttons */
+.prose a:not(:has(img), .btn):hover, .prose a:not(:has(img), .btn):focus-visible {
+  color: var(--hover-ink);
+  background: var(--hover);
+  box-shadow: 0 0 0 0.15em var(--hover);
+  border-radius: 2px;
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 
 img { max-width: 100%; height: auto; }
 
@@ -94,11 +152,9 @@ picture > source { display: none; }
   align-items: center;
   gap: 0.6rem;
   color: var(--band-ink);
-  font: 700 1.2rem/1 var(--serif);
+  font: 600 1.2rem/1 var(--serif);
   text-decoration: none;
 }
-/* the logo is a dark glyph on transparent; invert it for the dark band */
-.site-brand img { filter: invert(1); }
 .site-brand:hover { color: var(--band-accent); }
 
 .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-left: auto; }
@@ -110,6 +166,21 @@ picture > source { display: none; }
   border-bottom: 2px solid transparent;
 }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--band-ink); border-bottom-color: var(--band-accent); }
+
+.theme-toggle { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--band-muted); cursor: pointer; }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle:hover { color: var(--band-accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--band-accent); outline-offset: 2px; }
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle .sun { display: var(--sun); }
+.theme-toggle .moon { display: var(--moon); }
+
+/* small phones: one masthead row, logo only (the brand name stays as the link's accessible name) */
+@media (max-width: 559px) {
+  .masthead__inner { flex-wrap: nowrap; gap: 0.75rem; }
+  .site-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .site-nav { flex-wrap: nowrap; gap: 0 0.9rem; }
+}
 
 /* ---- hero ---- */
 
@@ -150,8 +221,9 @@ main { min-width: 0; }
 .author__links a { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); text-decoration: none; }
 .author__links a:hover { color: var(--link); }
 
+/* phones and tablets: the content comes first, the author card after it */
 @media (max-width: 899px) {
-  .author { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .author { order: 1; padding-top: 1.5rem; border-top: 1px solid var(--border); }
   .author__links span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .author__links .icon { width: 1.2em; height: 1.2em; }
 }
@@ -164,7 +236,7 @@ main { min-width: 0; }
 
 /* ---- headings & section titles ---- */
 
-h1, h2, h3, h4, h5, h6 { font-family: var(--serif); color: var(--ink); line-height: 1.2; margin: 2em 0 0.5em; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--serif); font-weight: 600; color: var(--ink); line-height: 1.2; margin: 2em 0 0.5em; }
 .author__name, .entry__title, .card__title, .post__title { font-family: var(--serif); color: var(--ink); }
 
 .section-title { margin-top: 0; font-size: 1.6rem; }
@@ -185,11 +257,13 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--serif); color: var(--ink); line-heig
   margin-bottom: 1.5rem;
   background: var(--bg-alt);
 }
-.toc__title { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.4rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.toc__title { display: flex; align-items: center; gap: 0.5rem; margin: 0 0 0.4rem; font-family: var(--sans); font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: -0.01em; color: var(--muted); }
 .toc ul { list-style: none; margin: 0; padding: 0; }
 .toc li { margin: 0.2rem 0; }
-.toc a { color: var(--text); text-decoration: none; }
+.toc a { display: block; padding-left: 0.6rem; border-left: 2px solid transparent; color: var(--text); text-decoration: none; }
 .toc a:hover { color: var(--link); }
+/* section currently on screen, set by the scroll script */
+.toc a[aria-current] { border-left-color: var(--rule); color: var(--ink); font-weight: 600; }
 .toc__l3 { padding-left: 1rem; }
 
 @media (min-width: 1200px) {
@@ -218,7 +292,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--serif); color: var(--ink); line-heig
 .prose blockquote {
   margin: 1.5em 0;
   padding: 0.2em 1.2em;
-  border-left: 4px solid var(--mark);
+  border-left: 4px solid var(--rule);
   color: var(--muted);
   font-style: italic;
 }
@@ -232,16 +306,16 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--serif); color: var(--ink); line-heig
 code, pre { font-family: var(--mono); font-size: 0.85em; }
 :not(pre) > code { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 4px; padding: 0.1em 0.35em; color: var(--ink); }
 
-/* code blocks: dark panels in the masthead navy, with a language bar and copy button */
+/* code blocks: dark panels in the masthead aubergine, with a language bar and copy button */
 pre {
   margin: 0;
   padding: 1rem 1.25rem 1.1rem;
   overflow-x: auto;
   line-height: 1.6;
   background: var(--band);
-  color: #e6e1d6;
+  color: var(--code-ink);
   border-radius: var(--radius);
-  scrollbar-color: #2c3650 transparent;
+  scrollbar-color: var(--band-line) transparent;
   tab-size: 2;
 }
 pre code { font-size: inherit; }
@@ -259,8 +333,8 @@ pre code { font-size: inherit; }
   justify-content: space-between;
   min-height: 2.2rem;
   padding: 0 0.5rem 0 1.25rem;
-  background: #0f1624;
-  border-bottom: 1px solid #2c3650;
+  background: var(--code-bar);
+  border-bottom: 1px solid var(--band-line);
   color: var(--band-muted);
   font: 600 0.7rem/1 var(--mono);
   letter-spacing: 0.08em;
@@ -270,7 +344,7 @@ pre code { font-size: inherit; }
 .code__copy {
   margin-left: auto;
   padding: 0.3rem 0.6rem;
-  border: 1px solid #2c3650;
+  border: 1px solid var(--band-line);
   border-radius: 4px;
   background: transparent;
   color: var(--band-muted);
@@ -460,7 +534,7 @@ pre code { font-size: inherit; }
 }
 
 .pub__chapters { margin: 1.5rem 0 0; padding: 0.6rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-alt); }
-.pub__chapters summary { cursor: pointer; font: 700 1.05rem var(--serif); color: var(--ink); }
+.pub__chapters summary { cursor: pointer; font: 600 1.05rem var(--serif); color: var(--ink); }
 .pub__chapters ol { margin: 0.8rem 0 0.4rem; columns: 2 16rem; column-gap: 2rem; }
 
 /* ---- footer ---- */
@@ -473,21 +547,24 @@ pre code { font-size: inherit; }
 .site-footer__links a { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--band-muted); text-decoration: none; }
 .site-footer__links a:hover { color: var(--band-accent); }
 
-/* ---- syntax highlighting (highlight.js classes, tuned for the navy panels) ---- */
+/* ---- syntax highlighting (highlight.js classes, tuned for the aubergine panels; all >= 5.4:1 on both) ---- */
 
-.hljs-comment, .hljs-quote { color: #7d8799; font-style: italic; }
-.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #ff8a65; }
-.hljs-built_in, .hljs-type { color: #7fd1c7; }
-.hljs-string, .hljs-regexp, .hljs-addition, .hljs-attribute { color: #b5d99c; }
-.hljs-number, .hljs-symbol, .hljs-bullet { color: #f6c177; }
-.hljs-variable, .hljs-template-variable, .hljs-attr, .hljs-params, .hljs-subst { color: #8fbcff; }
-.hljs-title, .hljs-section, .hljs-name, .hljs-function { color: #d4b8ff; }
-.hljs-meta { color: #f6c177; }
-.hljs-deletion { color: #ff8f8f; }
+.hljs-comment, .hljs-quote { color: #a58aa8; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag { color: #bfff3d; }
+.hljs-built_in, .hljs-type { color: #7fe0d0; }
+.hljs-string, .hljs-regexp, .hljs-attribute { color: #ffb38a; }
+.hljs-addition { color: #b5f08a; }
+.hljs-number, .hljs-symbol, .hljs-bullet { color: #ffd166; }
+.hljs-variable, .hljs-template-variable, .hljs-attr, .hljs-params, .hljs-subst { color: #8fd0ff; }
+.hljs-title, .hljs-section, .hljs-name, .hljs-function { color: #e0b3ff; }
+.hljs-meta { color: #ffd166; }
+.hljs-deletion { color: #ff9a9a; }
 .hljs-emphasis { font-style: italic; }
 .hljs-strong { font-weight: 700; }
 
 @media print {
   .masthead, .hero, .author, .toc, .pager, .related, .site-footer, .code__copy { display: none; }
+  /* keep the dark code panels, otherwise their light text prints on white paper */
+  .code, pre { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .container { display: block; }
 }
