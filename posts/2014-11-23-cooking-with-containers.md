@@ -40,7 +40,7 @@ Hoping you might find my setup useful as it's been for me, here's a blog post ex
 For comparison purposes, these were my software versions when I wrote this post:
 
 |**Package**|**Version**|
-|===========|===========|
+|-----------|-----------|
 |Mac OS X|10.9.5|
 |Virtualbox|4.3.18|
 |Vagrant|1.6.5|
