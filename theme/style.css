@@ -221,9 +221,9 @@ main { min-width: 0; }
 .author__links a { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--muted); text-decoration: none; }
 .author__links a:hover { color: var(--link); }
 
-/* phones and tablets: the content comes first, the author card after it */
+/* phones and tablets: the author card sits above the content, with icon-only links */
 @media (max-width: 899px) {
-  .author { order: 1; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .author { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
   .author__links span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .author__links .icon { width: 1.2em; height: 1.2em; }
 }
