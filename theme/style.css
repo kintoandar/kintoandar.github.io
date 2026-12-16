@@ -224,6 +224,7 @@ main { min-width: 0; }
 /* phones and tablets: the author card sits above the content, with icon-only links */
 @media (max-width: 899px) {
   .author { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .author--wide-only { display: none; }
   .author__links span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .author__links .icon { width: 1.2em; height: 1.2em; }
 }

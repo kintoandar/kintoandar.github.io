@@ -1,4 +1,5 @@
 ---
+author_on_phones: false   # hide the author card on phones and tablets
 title: Publications
 seo_title: Hands-On Infrastructure Monitoring with Prometheus
 excerpt: "Book by Joel Bastos: Prometheus, PromQL, Alertmanager, Grafana, Kubernetes Operator and Thanos, from fundamentals to scaling."
