@@ -1,4 +1,5 @@
 ---
+author_on_phones: false   # hide the author card on phones and tablets
 permalink: /about/
 title: About
 seo_title: About Joel Bastos

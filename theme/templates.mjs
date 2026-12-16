@@ -218,14 +218,14 @@ function hero(src) {
   return src ? `<div class="hero"><img src="${src}" alt="" fetchpriority="high"></div>` : '';
 }
 
-function authorCard(site) {
+function authorCard(site, onPhones) {
   const a = site.author;
   const links = a.links
     .map((l) => `<li><a href="${esc(l.url)}" rel="me">${icon(l.icon)}<span>${esc(l.label)}</span></a></li>`)
     .join('');
   const email = emailLink(site);
   // itemid ties this card to the same Person as the JSON-LD and www.kintoandar.com
-  return `<aside class="author" itemscope itemtype="https://schema.org/Person"${a.id ? ` itemid="${esc(a.id)}"` : ''}>
+  return `<aside class="author${onPhones ? '' : ' author--wide-only'}" itemscope itemtype="https://schema.org/Person"${a.id ? ` itemid="${esc(a.id)}"` : ''}>
   <img class="author__avatar" src="${a.avatar}" alt="${esc(a.name)}" itemprop="image" width="110" height="110" loading="eager">
   <div class="author__body">
     <h2 class="author__name" itemprop="name">${esc(a.name)}</h2>
@@ -248,14 +248,15 @@ function footer(site) {
 </footer>`;
 }
 
-function layout(site, page, main, { current, sidebar = true } = {}) {
+// authorOnPhones: false hides the author card below 900px (index pages and About/Publications)
+function layout(site, page, main, { current, sidebar = true, authorOnPhones = true } = {}) {
   return `${head(site, page)}
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 ${masthead(site, current)}
 ${hero(page.hero)}
 <div class="container${sidebar ? '' : ' container--full'}">
-  ${sidebar ? authorCard(site) : ''}
+  ${sidebar ? authorCard(site, authorOnPhones) : ''}
   <main id="main">
 ${main}
   </main>
@@ -382,7 +383,7 @@ export function page(site, p) {
   <div class="prose">
 ${p.content}
   </div>
-</article>`, { current: p.url, sidebar: p.author_profile !== false });
+</article>`, { current: p.url, sidebar: p.author_profile !== false, authorOnPhones: p.author_on_phones !== false });
 }
 
 export function home(site, posts, pager) {
@@ -423,7 +424,7 @@ export function archive(site, posts) {
 
   return layout(site, { url: '/posts/', title: cfg.title, seo_title: cfg.seo_title, excerpt: cfg.excerpt, hero: cfg.hero }, `<h1 class="section-title">${esc(cfg.title)}</h1>
 <nav class="chips">${jump}</nav>
-${sections}`, { current: '/posts/' });
+${sections}`, { current: '/posts/', authorOnPhones: false });
 }
 
 export function tags(site, tagGroups) {
@@ -439,7 +440,7 @@ export function tags(site, tagGroups) {
 
   return layout(site, { url: '/tags/', title: cfg.title, seo_title: cfg.seo_title, excerpt: cfg.excerpt, hero: cfg.hero }, `<h1 class="section-title">${esc(cfg.title)}</h1>
 <nav class="chips">${cloud}</nav>
-${sections}`, { current: '/tags/' });
+${sections}`, { current: '/tags/', authorOnPhones: false });
 }
 
 // One page per tag (/tags/<slug>/), so each topic can rank on its own
@@ -455,7 +456,7 @@ export function tagPage(site, t, { noindex = false } = {}) {
   };
   return layout(site, meta, `<h1 class="section-title">Posts about ${esc(t.name)}</h1>
 <p class="meta"><span>${icon('tag')}${count}</span> <a href="/tags/">All tags</a></p>
-<div class="cards">${t.posts.map(postCard).join('')}</div>`, { current: '/tags/' });
+<div class="cards">${t.posts.map(postCard).join('')}</div>`, { current: '/tags/', authorOnPhones: false });
 }
 
 // ---------------------------------------------------------------------------
