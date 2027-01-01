@@ -48,6 +48,11 @@ const emailScript = `<script>
   });
 </script>`;
 
+// Keeps the footer year current between builds; the built-in year is the no-JS fallback
+const yearScript = `<script>
+  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+</script>`;
+
 // Adds a copy button to every code block's label bar
 const copyScript = `<script>
   document.querySelectorAll('figure.code').forEach(function (fig) {
@@ -243,7 +248,7 @@ function footer(site) {
   return `<footer class="site-footer">
   <div class="site-footer__inner">
     <nav class="site-footer__links"><strong>Follow:</strong>${links}<a href="/feed.xml">${icon('rss')}Feed</a></nav>
-    <p>&copy; ${site.year} ${esc(site.title)}</p>
+    <p>&copy; <span data-year>${site.year}</span> ${esc(site.title)}</p>
   </div>
 </footer>`;
 }
@@ -263,6 +268,7 @@ ${main}
 </div>
 ${footer(site)}
 ${emailScript}
+${yearScript}
 ${copyScript}
 ${themeToggleScript}
 </body>
